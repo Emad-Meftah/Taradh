@@ -39,4 +39,14 @@ class ProductController extends GetxController {
     await _repository.deleteProduct(id);
     fetchProducts();
   }
+
+  Future<void> updateExistingProduct(Product updatedProduct) async {
+    try {
+      isLoading(true);
+      await _repository.updateProduct(updatedProduct);
+      fetchProducts(); // إعادة جلب البيانات لتحديث القائمة في الواجهة
+    } finally {
+      isLoading(false);
+    }
+  }
 }
